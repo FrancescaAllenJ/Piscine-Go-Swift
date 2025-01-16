@@ -1,4 +1,5 @@
-package piscine 
-func UltimatePoint (n***int) {
+package piscine
+
+func UltimatePoint(n ***int) {
 	***n = 1
 }
