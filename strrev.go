@@ -5,5 +5,5 @@ func StrRev(s string) string {
 	for _, a := range s {
 		reverse = string(a) + reverse
 	}
-	return s
+	return reverse
 }
