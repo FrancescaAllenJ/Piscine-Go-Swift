@@ -18,6 +18,6 @@ func PrintComb() {
 					z01.PrintRune(32)
 				}
 			}
-		}
+		}0
 	}
 }
