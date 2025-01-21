@@ -1,3 +1,5 @@
+package piscine 
+
 if nb < 0 || nb > 20 }
 return 0
 }
