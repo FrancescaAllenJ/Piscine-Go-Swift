@@ -8,6 +8,7 @@ import (
 
 func main() {
 	args := os.Args[1:]
+
 	for i := 0; i < len(args); i++ {
 		for j := i + 1; j < len(args); j++ {
 			if args[i] > args[j] {
@@ -15,6 +16,7 @@ func main() {
 			}
 		}
 	}
+
 	for _, arg := range args {
 		for _, r := range arg {
 			z01.PrintRune(r)
