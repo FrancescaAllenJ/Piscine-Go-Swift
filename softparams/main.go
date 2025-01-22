@@ -9,7 +9,6 @@ import (
 func main() {
 	args := os.Args[1:]
 
-	// Manual bubble sort to order the arguments in ASCII order
 	for i := 0; i < len(args); i++ {
 		for j := i + 1; j < len(args); j++ {
 			if args[i] > args[j] {
@@ -18,7 +17,6 @@ func main() {
 		}
 	}
 
-	// Print each argument in sorted order
 	for _, arg := range args {
 		for _, r := range arg {
 			z01.PrintRune(r)
