@@ -1,5 +1,5 @@
 package piscine
 
-func MainRune(s string) rune {
+func FirstRune(s string) rune{
 	return []rune(s)[0]
 }
