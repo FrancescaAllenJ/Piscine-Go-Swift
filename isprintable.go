@@ -1,8 +1,8 @@
 package piscine
 
-func IsNumeric(s string) bool {
+func IsPrintable(s string) bool {
 	for _, char := range s {
-		if char < '0' || char > '9' {
+		if char < 32 || char > 126 {
 			return false
 		}
 	}
