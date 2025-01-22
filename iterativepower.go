@@ -1,6 +1,6 @@
 package piscine
 
-func Iterativepower(nb, power int) int {
+func IterativePower(nb, power int) int {
 	if power < 0 {
 		return 0
 	}
