@@ -11,11 +11,14 @@ func TrimAtoi(s string) int {
 			started = true
 			continue
 		}
+
 		if s[i] >= '0' && s[i] <= '9' {
 			result = result*10 + int(s[i]-'0')
 			started = true
-		} else if started {
-			break
+		}
+
+		if started && (s[i] < '0' || s[i] > '9') {
+			continue
 		}
 	}
 	return result * sign
