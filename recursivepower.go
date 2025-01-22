@@ -1,6 +1,6 @@
 package piscine
 
-func RecursivePower(nb, power, int) int {
+func RecursivePower(nb, power int) int {
 	if power < 0 {
 		return 0
 	}
