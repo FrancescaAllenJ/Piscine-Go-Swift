@@ -11,5 +11,5 @@ func RecursiveFactorial(nb int) int {
 	if nb >= 25 {
 		return 0
 	}
-	return nb * RecursiveFactorial()
+	return nb * RecursiveFactorial(nb-1)
 }
