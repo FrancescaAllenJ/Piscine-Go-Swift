@@ -1,7 +1,5 @@
 package piscine
 
-import "strings"
-
 func Capitalize(s string) string {
     words := strings.Fields(s)
     for i, word := range words {
