@@ -1,19 +1,25 @@
-package main
-
-import (
-	"fmt"
-	"strings"
-)
+package piscine
 
 // SplitWhiteSpaces takes a string and splits it into words based on white spaces (spaces, tabs, and newlines).
 // It returns a slice of strings containing the words.
 func SplitWhiteSpaces(s string) []string {
-	// Use strings.Fields, which automatically splits the string based on any whitespace (spaces, tabs, newlines, etc.)
-	return strings.Fields(s)
-}
+	var words []string
+	var word string
 
-func main() {
-	testString := "Hello\tWorld\nThis is\tGo!"
-	words := SplitWhiteSpaces(testString)
-	fmt.Println(words) // Output: ["Hello" "World" "This" "is" "Go!"]
+	for _, char := range s {
+		if char == ' ' || char == '\t' || char == '\n' {
+			if word != "" {
+				words = append(words, word)
+				word = ""
+			}
+		} else {
+			word += string(char)
+		}
+	}
+
+	if word != "" {
+		words = append(words, word)
+	}
+
+	return words
 }
