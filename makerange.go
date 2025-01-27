@@ -34,18 +34,3 @@ Explanation of the code:
 5. A `for` loop is used to populate the slice, where each element is computed as `min + i`.
 6. Finally, the populated slice is returned, containing all values from `min` (inclusive) to `max` (exclusive).
 */
-
-// Example usage:
-package main
-
-import (
-	"fmt"
-	"piscine" // Replace with the correct import path if needed
-)
-
-func main() {
-	// Test cases
-	fmt.Println(piscine.MakeRange(5, 10)) // Expected output: [5 6 7 8 9]
-	fmt.Println(piscine.MakeRange(10, 5)) // Expected output: []
-	fmt.Println(piscine.MakeRange(0, 3))  // Expected output: [0 1 2]
-	fmt.Println(piscine.MakeRange(0, 0))  // Expected output: []
