@@ -1,5 +1,7 @@
 package main
 
+import "github.com/01-edu/z01"
+
 // Rot14 applies the ROT14 cipher to a given string
 func Rot14(s string) string {
 	// Create a slice of runes with the same length as the input string
@@ -21,4 +23,18 @@ func Rot14(s string) string {
 
 	// Convert the rune slice back to a string and return it
 	return string(result)
+}
+
+// PrintRot14 prints the ROT14 transformed string using z01.PrintRune
+func PrintRot14(s string) {
+	result := Rot14(s)
+	for _, r := range result {
+		z01.PrintRune(r)
+	}
+	z01.PrintRune('\n')
+}
+
+func main() {
+	// Example usage
+	PrintRot14("Hello, World!") // Output: Vszzc, Kcfzr!
 }
