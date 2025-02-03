@@ -6,16 +6,16 @@ import (
 )
 
 func MaxWordCountN(text string, n int) map[string]int {
-	// Trim leading/trailing whitespace
+	// Trim leading and trailing spaces
 	text = strings.TrimSpace(text)
 
-	// Normalize multiple spaces into a single space
+	// Collapse multiple spaces into a single space
 	text = strings.Join(strings.Fields(text), " ")
 
-	// Split the string into words
+	// Split the string into words using Fields (which already handles excess spaces)
 	words := strings.Fields(text)
 
-	// Count occurrences of each word
+	// Initialize a map to count word occurrences
 	wordCount := make(map[string]int)
 	for _, word := range words {
 		wordCount[word]++
@@ -32,7 +32,7 @@ func MaxWordCountN(text string, n int) map[string]int {
 		sortedWords = append(sortedWords, wordFreq{word, count})
 	}
 
-	// Sort by count (descending), then lexicographically by word
+	// Sort by count (descending), then lexicographically by word if counts are equal
 	sort.Slice(sortedWords, func(i, j int) bool {
 		if sortedWords[i].count == sortedWords[j].count {
 			return sortedWords[i].word < sortedWords[j].word
