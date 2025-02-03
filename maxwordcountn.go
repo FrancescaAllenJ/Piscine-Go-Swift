@@ -6,19 +6,22 @@ import (
 )
 
 func MaxWordCountN(text string, n int) map[string]int {
-	// Trim the leading and trailing spaces from the text
+	// Trim leading/trailing whitespace
 	text = strings.TrimSpace(text)
 
-	// Split the text into words, handling multiple spaces correctly
+	// Normalize multiple spaces into a single space
+	text = strings.Join(strings.Fields(text), " ")
+
+	// Split the string into words
 	words := strings.Fields(text)
 
-	// Initialize a map to count word occurrences
+	// Count occurrences of each word
 	wordCount := make(map[string]int)
 	for _, word := range words {
 		wordCount[word]++
 	}
 
-	// Create a slice to store the words with their counts
+	// Create a slice of words and their counts
 	type wordFreq struct {
 		word  string
 		count int
@@ -29,7 +32,7 @@ func MaxWordCountN(text string, n int) map[string]int {
 		sortedWords = append(sortedWords, wordFreq{word, count})
 	}
 
-	// Sort words by count (descending), and lexicographically if counts are equal
+	// Sort by count (descending), then lexicographically by word
 	sort.Slice(sortedWords, func(i, j int) bool {
 		if sortedWords[i].count == sortedWords[j].count {
 			return sortedWords[i].word < sortedWords[j].word
@@ -37,7 +40,7 @@ func MaxWordCountN(text string, n int) map[string]int {
 		return sortedWords[i].count > sortedWords[j].count
 	})
 
-	// Prepare the result map with the top n most frequent words
+	// Return the top n words
 	result := make(map[string]int)
 	for i := 0; i < n && i < len(sortedWords); i++ {
 		result[sortedWords[i].word] = sortedWords[i].count
