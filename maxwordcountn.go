@@ -1,12 +1,17 @@
 package piscine
 
 import (
+	"fmt"
 	"sort"
 	"strings"
 )
 
 func MaxWordCountN(text string, n int) map[string]int {
 	words := strings.Fields(text)
+
+	// Debugging: print words to see if any empty strings are being added
+	fmt.Println("Words after splitting:", words)
+
 	wordCount := make(map[string]int)
 	for _, word := range words {
 		wordCount[word]++
