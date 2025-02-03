@@ -7,6 +7,8 @@ import (
 
 func MaxWordCountN(text string, n int) map[string]int {
 	wordCounts := make(map[string]int)
+	originalWords := make(map[string]string)
+
 	cleanedText := strings.Map(func(r rune) rune {
 		if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') {
 			return r
@@ -15,8 +17,11 @@ func MaxWordCountN(text string, n int) map[string]int {
 	}, text)
 	words := strings.Fields(cleanedText)
 	for _, word := range words {
-		word = strings.ToLower(word)
-		wordCounts[word]++
+		lowerWord := strings.ToLower(word)
+		wordCounts[lowerWord]++
+		if _, exists := originalWords[lowerWord]; !exists {
+			originalWords[lowerWord] = word
+		}
 	}
 	type wordFreq struct {
 		word  string
@@ -34,7 +39,7 @@ func MaxWordCountN(text string, n int) map[string]int {
 	})
 	result := make(map[string]int)
 	for i := 0; i < n && i < len(freqList); i++ {
-		result[freqList[i].word] = freqList[i].count
+		result[originalWords[freqList[i].word]] = freqList[i].count
 	}
 	return result
 }
