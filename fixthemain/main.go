@@ -1,6 +1,8 @@
-package piscine
+package main
 
-import "github.com/01-edu/z01"
+import (
+	"github.com/01-edu/z01"
+)
 
 type Door struct {
 	state int
@@ -37,4 +39,19 @@ func IsDoorOpen(Door Door) bool {
 func IsDoorClose(ptrDoor *Door) bool {
 	PrintStr("is the Door closed ?")
 	return ptrDoor.state == CLOSE
+}
+
+func main() {
+	door := &Door{}
+
+	OpenDoor(door)
+	if IsDoorClose(door) {
+		OpenDoor(door)
+	}
+	if IsDoorOpen(*door) {
+		CloseDoor(door)
+	}
+	if door.state == OPEN {
+		CloseDoor(door)
+	}
 }
