@@ -9,7 +9,7 @@ func MaxWordCountN(text string, n int) map[string]int {
 	wordCounts := make(map[string]int)
 	originalWords := make(map[string]string)
 
-	// Clean the input by removing non-alphabet characters and replacing them with spaces
+	// Clean the input by replacing non-alphabet characters with spaces
 	cleanedText := strings.Map(func(r rune) rune {
 		if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') {
 			return r
@@ -18,9 +18,10 @@ func MaxWordCountN(text string, n int) map[string]int {
 	}, text)
 
 	// Split cleaned text into words
-	words := strings.Fields(cleanedText) // Fields will ignore multiple spaces and empty strings
+	words := strings.Fields(cleanedText) // This will automatically handle extra spaces and skip empty words
+
 	for _, word := range words {
-		if word == "" { // Skip any empty word (even though Fields should handle it)
+		if word == "" { // Skip empty strings if any
 			continue
 		}
 		lowerWord := strings.ToLower(word) // Count case-insensitively
