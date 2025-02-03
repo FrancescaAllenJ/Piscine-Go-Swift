@@ -1,35 +1,10 @@
-package piscine
+package main
 
 import (
-	"sort"
-	"strings"
+	"fmt"
+	"piscine"
 )
 
-func MaxWordCountN(text string, n int) map[string]int {
-	wordCounts := make(map[string]int)
-	words := strings.Fields(text) // Ensures no empty strings are counted
-
-	for _, word := range words {
-		wordCounts[word]++
-	}
-
-	type wordFreq struct {
-		word  string
-		count int
-	}
-
-	var freqList []wordFreq
-	for word, count := range wordCounts {
-		freqList = append(freqList, wordFreq{word, count})
-	}
-
-	sort.Slice(freqList, func(i, j int) bool {
-		if freqList[i].count == freqList[j].count {
-			return freqList[i].word < freqList[j].word // Sort by ASCII value if counts are equal
-		}
-		return freqList[i].count > freqList[j].count
-	})
-
-	result := make(map[string]int)
-	for i := 
-
+func main() {
+	fmt.Println(piscine.MaxWordCountN("x xxxx x x  x  xxxx x xxx  x x  x  x   x     xxx xx   xx x xx   x       xx x x xx x   x xx xx x xxx ", 2))
+}
