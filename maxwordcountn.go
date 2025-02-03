@@ -6,55 +6,38 @@ import (
 )
 
 func MaxWordCountN(text string, n int) map[string]int {
-	wordCounts := make(map[string]int)
-	originalWords := make(map[string]string)
+	// Split the input text into words
+	words := strings.Fields(text)
 
-	// Clean the input by replacing non-alphabet characters with spaces
-	cleanedText := strings.Map(func(r rune) rune {
-		if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') {
-			return r
-		}
-		return ' ' // replace non-alphabet characters with space
-	}, text)
-
-	// Split cleaned text into words
-	words := strings.Fields(cleanedText) // This will automatically handle extra spaces and skip empty words
-
+	// Create a map to count occurrences of each word
+	wordCount := make(map[string]int)
 	for _, word := range words {
-		if word == "" { // Skip empty strings if any
-			continue
-		}
-		lowerWord := strings.ToLower(word) // Count case-insensitively
-		wordCounts[lowerWord]++
-		// Store the first occurrence of the word (case-sensitive)
-		if _, exists := originalWords[lowerWord]; !exists {
-			originalWords[lowerWord] = word
-		}
+		wordCount[word]++
 	}
 
-	// Prepare a list to sort
+	// Create a slice to sort the words based on their frequency and ASCII value
 	type wordFreq struct {
 		word  string
 		count int
 	}
 
-	var freqList []wordFreq
-	for word, count := range wordCounts {
-		freqList = append(freqList, wordFreq{word, count})
+	var sortedWords []wordFreq
+	for word, count := range wordCount {
+		sortedWords = append(sortedWords, wordFreq{word, count})
 	}
 
-	// Sort the frequency list first by count (descending), then by word (ascending)
-	sort.Slice(freqList, func(i, j int) bool {
-		if freqList[i].count == freqList[j].count {
-			return freqList[i].word < freqList[j].word // Sort alphabetically for tie-breaking
+	// Sort the slice by count (descending), then by word (ascending) for ties
+	sort.Slice(sortedWords, func(i, j int) bool {
+		if sortedWords[i].count == sortedWords[j].count {
+			return sortedWords[i].word < sortedWords[j].word
 		}
-		return freqList[i].count > freqList[j].count // Sort by count in descending order
+		return sortedWords[i].count > sortedWords[j].count
 	})
 
-	// Prepare the final result map
+	// Prepare the result map for the top n words
 	result := make(map[string]int)
-	for i := 0; i < n && i < len(freqList); i++ {
-		result[originalWords[freqList[i].word]] = freqList[i].count
+	for i := 0; i < n && i < len(sortedWords); i++ {
+		result[sortedWords[i].word] = sortedWords[i].count
 	}
 
 	return result
