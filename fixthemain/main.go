@@ -1,17 +1,19 @@
-package main
+package piscine
 
 import (
 	"github.com/01-edu/z01"
 )
 
-type Door struct {
-	state int
-}
+type DoorState bool
 
 const (
-	OPEN  = 1
-	CLOSE = 0
+	OPEN  DoorState = true
+	CLOSE DoorState = false
 )
+
+type Door struct {
+	state DoorState
+}
 
 func PrintStr(s string) {
 	for _, r := range s {
@@ -25,19 +27,18 @@ func OpenDoor(ptrDoor *Door) {
 	ptrDoor.state = OPEN
 }
 
-func CloseDoor(ptrDoor *Door) bool {
+func CloseDoor(ptrDoor *Door) {
 	PrintStr("Door Closing...")
 	ptrDoor.state = CLOSE
-	return true
 }
 
-func IsDoorOpen(Door Door) bool {
-	PrintStr("is the Door opened ?")
-	return Door.state == OPEN
+func IsDoorOpen(door *Door) bool {
+	PrintStr("Is the door open?")
+	return door.state == OPEN
 }
 
 func IsDoorClose(ptrDoor *Door) bool {
-	PrintStr("is the Door closed ?")
+	PrintStr("Is the door closed?")
 	return ptrDoor.state == CLOSE
 }
 
@@ -48,7 +49,7 @@ func main() {
 	if IsDoorClose(door) {
 		OpenDoor(door)
 	}
-	if IsDoorOpen(*door) {
+	if IsDoorOpen(door) {
 		CloseDoor(door)
 	}
 	if door.state == OPEN {
