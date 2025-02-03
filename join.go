@@ -1,7 +1,12 @@
 package piscine
 
-import "strings"
-
 func Join(strs []string, sep string) string {
-	return strings.Join(strs, sep)
+	result := ""
+	for i, str := range strs {
+		if i > 0 {
+			result += sep
+		}
+		result += str
+	}
+	return result
 }
