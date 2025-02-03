@@ -3,14 +3,19 @@ package piscine
 import (
 	"sort"
 	"strings"
+	"unicode"
 )
 
 func MaxWordCountN(text string, n int) map[string]int {
 	wordCounts := make(map[string]int)
-	words := strings.Fields(text) // Ensures no empty strings are counted
+	words := strings.FieldsFunc(text, func(r rune) bool {
+		// Treat non-alphabet characters as delimiters
+		return !unicode.IsLetter(r)
+	})
 
 	// Count occurrences of each word
 	for _, word := range words {
+		word = strings.ToLower(word) // Normalize words to lowercase to ensure case-insensitive matching
 		wordCounts[word]++
 	}
 
