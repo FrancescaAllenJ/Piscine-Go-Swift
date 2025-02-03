@@ -7,7 +7,7 @@ import (
 
 func MaxWordCountN(text string, n int) map[string]int {
 	wordCounts := make(map[string]int)
-	words := strings.Fields(text) // Fields automatically removes empty strings
+	words := strings.Fields(text) // Handles multiple spaces correctly
 
 	for _, word := range words {
 		wordCounts[word]++
@@ -25,8 +25,15 @@ func MaxWordCountN(text string, n int) map[string]int {
 
 	sort.Slice(freqList, func(i, j int) bool {
 		if freqList[i].count == freqList[j].count {
-			return freqList[i].word < freqList[j].word // Prioritize lower ASCII value in ties
+			return freqList[i].word < freqList[j].word // Sort by ASCII value if counts are equal
 		}
 		return freqList[i].count > freqList[j].count
 	})
 
+	result := make(map[string]int)
+	for i := 0; i < n && i < len(freqList); i++ {
+		result[freqList[i].word] = freqList[i].count
+	}
+
+	return result
+}
