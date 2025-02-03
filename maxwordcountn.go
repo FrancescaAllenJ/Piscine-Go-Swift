@@ -9,9 +9,7 @@ func MaxWordCountN(text string, n int) map[string]int {
 	words := strings.Fields(text)
 	wordCount := make(map[string]int)
 	for _, word := range words {
-		if word != "" {
-			wordCount[word]++
-		}
+		wordCount[word]++
 	}
 
 	type wordFreq struct {
