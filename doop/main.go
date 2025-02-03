@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"os"
 	"strconv"
 
@@ -31,13 +30,13 @@ func main() {
 		result = a * b
 	case "/":
 		if b == 0 {
-			fmt.Println("No division by 0")
+			printString("No division by 0")
 			return
 		}
 		result = a / b
 	case "%":
 		if b == 0 {
-			fmt.Println("No modulo by 0")
+			printString("No modulo by 0")
 			return
 		}
 		result = a % b
@@ -51,6 +50,13 @@ func main() {
 func printResult(n int) {
 	str := strconv.Itoa(n)
 	for _, r := range str {
+		z01.PrintRune(r)
+	}
+	z01.PrintRune('\n')
+}
+
+func printString(s string) {
+	for _, r := range s {
 		z01.PrintRune(r)
 	}
 	z01.PrintRune('\n')
