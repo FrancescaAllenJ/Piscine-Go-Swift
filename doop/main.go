@@ -7,8 +7,10 @@ import (
 	"github.com/01-edu/z01"
 )
 
-const maxInt = 9223372036854775807
-const minInt = -9223372036854775808
+const (
+	maxInt = 9223372036854775807
+	minInt = -9223372036854775808
+)
 
 func main() {
 	if len(os.Args) != 4 {
